@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <defs>
+    <linearGradient id="wash" x1="0" y1="0.34" x2="1" y2="0.66">
+      <stop stop-color="#d9eaff"/>
+      <stop offset=".6" stop-color="#e9dffc"/>
+      <stop offset="1" stop-color="#ffdadf"/>
+    </linearGradient>
+  </defs>
+  <rect width="32" height="32" rx="8" fill="url(#wash)"/>
+  <g fill="#202640" fill-rule="evenodd" transform="translate(3.2 3.2) scale(.8)">
+    <path id="p" d="M4 24V8h6a5.5 5.5 0 0 1 0 11H8v5zm4-9h2a1.5 1.5 0 0 0 0-3H8z"/>
+    <use href="#p" x="13"/>
+  </g>
+</svg>

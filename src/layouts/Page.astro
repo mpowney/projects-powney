@@ -1,0 +1,11 @@
+---
+import 'bootstrap/dist/css/bootstrap-grid.min.css';
+import '../styles/site.css';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+const isHome = Astro.url.pathname === '/';
+---
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width"/><meta name="description" content={description}/><link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)}/><link rel="icon" type="image/svg+xml" href="/favicon.svg"/><title>{title} | Projects Powney</title></head>
+<body><a class="skip" href="#main">Skip to content</a><header class="shell mast"><a class="brand" href="/" aria-label={isHome ? 'Home' : undefined}><img src="/favicon.svg" alt="" width="32" height="32"/>{!isHome && ' Projects Powney'}</a><nav aria-label="Main navigation"><a href="/#about">About</a></nav></header>
+<main id="main" class="shell"><slot/></main><footer class="shell"><span>Website built using <a href="https://astro.build/">Astro</a>, <a href="https://react.dev/">React</a> and <a href="https://getbootstrap.com/">Bootstrap</a></span> <span>projects.powney.au</span></footer></body></html>

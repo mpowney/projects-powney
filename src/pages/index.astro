@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import Page from '../layouts/Page.astro';
+import ProjectCard from '../components/ProjectCard';
+import { Content as About, frontmatter as profile } from '../content/about.md';
+import { Content as Introduction } from '../content/introduction.md';
+const projects = (await getCollection('projects')).sort((a,b) => a.data.order - b.data.order);
+---
+<Page title="Project index" description="Software and home automation projects: designs, technical constraints and progress updates.">
+  <section class="intro"><p class="label">Software &amp; home automation</p><h1>Projects Powney</h1><Introduction/></section>
+  <section id="projects"><div class="section-head"><h2>Project index</h2><span class="label">{String(projects.length).padStart(2,'0')} projects</span></div>
+  <div class="row g-3">{projects.map((project, i) => <div class="col-12 col-sm-6 col-lg-4"><ProjectCard project={project} index={projects.length - i}/></div>)}</div></section>
+  <section id="about" class="about"><img src={profile.photo} alt={profile.alt} width="112" height="112" loading="lazy"/><div><h2>About</h2><About/></div></section>
+</Page>

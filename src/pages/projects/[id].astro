@@ -1,0 +1,19 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+export async function getStaticPaths() {
+  return (await getCollection('projects')).map(project => ({ params: { id: project.id }, props: { project } }));
+}
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, category, what, why, gallery } = project.data;
+const { Content } = await render(project);
+const entries = (await getCollection('updates', u => u.data.project.id === project.id)).sort((a,b) => b.data.date.valueOf()-a.data.date.valueOf());
+const timeline = await Promise.all(entries.map(async entry => ({ ...entry.data, ...await render(entry) })));
+const format = new Intl.DateTimeFormat('en', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<Page title={title} description={what}><article class="detail"><a class="more" href="/#projects">&larr; Project index</a><header data-project={project.id}><p class="label">Project notes / {category}</p><h1>{title}</h1><p>{what}</p><p><strong>Why:</strong> {why}</p></header><Content/>
+<div class="detail-columns">
+  <section><h2>Project timeline</h2>{timeline.length ? <ol class="timeline">{timeline.map(({title: heading,start,date,Content: Update}) => <li><span class="label">{start && <><time datetime={start.toISOString().slice(0,10)}>{format.format(start)}</time> &ndash; </>}<time datetime={date.toISOString().slice(0,10)}>{format.format(date)}</time></span><h3>{heading}</h3><Update/></li>)}</ol> : <p>No dated updates available.</p>}</section>
+  <section><h2>Project screenshots</h2>{gallery.length > 0 ? <div class="gallery">{gallery.map(image => <a href={image.src}><img src={image.src} alt={image.alt} width="680" height="400"/></a>)}</div> : <div class="screenshot-placeholder"><span aria-hidden="true">16:9</span><p>Screenshot not yet available</p></div>}</section>
+</div></article></Page>
