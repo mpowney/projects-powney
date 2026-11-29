@@ -12,7 +12,10 @@ The [deployment workflow](.github/workflows/deploy.yml) builds each push to `mai
 
 1. In an Azure Storage account, enable **Static website**. Set the index document to `index.html` and the error document to `404.html`. Dedicate the resulting `$web` container to this site: deployment removes blobs that are no longer present in the build.
 2. Create a Microsoft Entra app registration and grant its service principal **Storage Blob Data Contributor** on that container. The storage account must allow the GitHub runner to reach its blob endpoint.
-3. On the app registration, add a **GitHub Actions** federated credential for this repository. Select entity type **Environment** and name it `production` (subject: `repo:OWNER/REPO:environment:production`, audience: `api://AzureADTokenExchange`). No client secret or storage key is needed.
+3. In the app registration, open **Certificates & secrets > Federated credentials > Add credential** and select **GitHub Actions deploying Azure resources**.
+   - Enter the GitHub repository owner and repository name. For **GitHub Organization ID**, use the numeric ID of the repository owner, even if it is a personal account. For **Repository ID**, use the numeric ID of the repository itself. To find both, open the [GitHub REST API response for this repository](https://api.github.com/repos/mpowney/projects-powney): `owner.id` is the organization ID and the top-level `id` is the repository ID. For a fork, use its own `https://api.github.com/repos/OWNER/REPO` endpoint.
+   - Select entity type **Environment**, enter `production` as the GitHub environment name, and give the credential a name such as `github-production`.
+   - Verify that the subject follows GitHub's [immutable subject format](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims): `repo:OWNER@OWNER-ID/REPO@REPO-ID:environment:production`. The audience should be `api://AzureADTokenExchange`. Select **Add**. No client secret or storage key is needed.
 4. In GitHub **Settings > Environments**, create `production`, restrict deployment branches to `main`, and add these **environment variables**:
 
    | Variable | Value |
