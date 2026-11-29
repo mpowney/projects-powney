@@ -6,6 +6,24 @@ A static index of software and home automation projects for [projects.powney.au]
 
 Use Node.js 22 LTS (22.12 or later). Run `npm ci`, then `npm run dev`. Use `npm run build` to check types and generate the site, or `npm run preview` to preview that build. Deploy the contents of `dist/` at the root of a static host.
 
+## Deploy to Azure Blob Storage
+
+The [deployment workflow](.github/workflows/deploy.yml) builds each push to `main` and publishes only after the build passes. Configure production once before pushing:
+
+1. In an Azure Storage account, enable **Static website**. Set the index document to `index.html` and the error document to `404.html`. Dedicate the resulting `$web` container to this site: deployment removes blobs that are no longer present in the build.
+2. Create a Microsoft Entra app registration and grant its service principal **Storage Blob Data Contributor** on that container. The storage account must allow the GitHub runner to reach its blob endpoint.
+3. On the app registration, add a **GitHub Actions** federated credential for this repository. Select entity type **Environment** and name it `production` (subject: `repo:OWNER/REPO:environment:production`, audience: `api://AzureADTokenExchange`). No client secret or storage key is needed.
+4. In GitHub **Settings > Environments**, create `production`, restrict deployment branches to `main`, and add these **environment variables**:
+
+   | Variable | Value |
+   | --- | --- |
+   | `AZURE_CLIENT_ID` | App registration's application (client) ID |
+   | `AZURE_TENANT_ID` | Directory (tenant) ID |
+   | `AZURE_SUBSCRIPTION_ID` | Subscription containing the storage account |
+   | `AZURE_STORAGE_ACCOUNT` | Storage account name, not its URL |
+
+5. Push to `main` and check **Actions > Deploy static site to Azure Storage**. After success, open the **Primary endpoint** under Azure's **Static website** settings and follow a project link. The website endpoint serves index documents; the blob endpoint is for uploads. Custom-domain routing and HTTPS for `projects.powney.au` are configured separately.
+
 ## Publish a project or update
 
 - Copy a Markdown file in [projects](src/content/projects/). Its filename is the page slug. Provide the title, category, display order, what and why. The cover, gallery, risk and introductory body are optional.
