@@ -1,6 +1,7 @@
 ---
 title: Home Monitor
 category: Monitoring
+tags: [VictoriaMetrics, Grafana, Alertmanager, Raspberry Pi]
 order: 11
 cover: { src: /images/projects/home-monitor.svg, alt: Two illustrative metric traces on a dark dashboard grid }
 what: Dashboards and alerts for Raspberry Pi hosts, a Mac mini and home network services.

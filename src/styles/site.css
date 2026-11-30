@@ -31,7 +31,7 @@ h1 { font-size: clamp(1.875rem, 3.75vw, 2.8rem); }
 h2 { font-size: clamp(1.625rem, 3.75vw, 2.25rem); }
 h3 { font-size: 1.5rem; }
 .intro p:last-child, .detail p, .about p { max-width: 64ch; }
-.intro p:last-child, .detail header p:last-child { margin-bottom: 0; }
+.intro p:last-child, .detail header p:last-of-type { margin-bottom: 0; }
 .section-head { padding-block: 1rem; }
 .section-head .label { margin: 0; }
 .project { height: 100%; display: flex; flex-direction: column; background: white; border: 1px solid var(--line); border-radius: .9rem; overflow: hidden; }
@@ -46,8 +46,27 @@ dt, .more { font-weight: 650; }
 dd { margin: 0; }
 .more { color: var(--accent); }
 .card-body .more { margin-top: auto; }
+.project-tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
+.project-tags li { padding: .15rem .55rem; border: 1px solid var(--line); border-radius: 1rem; background: #f2f2f9; color: var(--ink); font-size: .8rem; font-weight: 650; overflow-wrap: anywhere; }
+.project > .project-tags { padding: 0 1rem 1rem; }
+.detail header > .project-tags { margin-top: 1rem; }
 .about { display: flex; align-items: center; gap: 2rem; border-top: 1px solid var(--line); margin-top: 3rem; padding-block: 3rem; }
-.about img { border-radius: 50%; }
+.portrait { flex: none; width: 112px; }
+.portrait-frame { border-radius: 50%; overflow: hidden; }
+.portrait-track { display: flex; }
+.portrait-track img { flex: 0 0 100%; min-width: 0; object-fit: cover; }
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-rotating .portrait-frame { animation: portrait-flip 5s linear 5s infinite; }
+  .portrait-rotating .portrait-track { animation: portrait-cycle calc(var(--portrait-count) * 5s) steps(var(--portrait-count)) infinite; }
+  .portrait-rotating:hover :is(.portrait-frame, .portrait-track) { animation-play-state: paused; }
+}
+@keyframes portrait-flip {
+  from { transform: perspective(300px) rotateY(-90deg); }
+  6%, to { transform: none; }
+}
+@keyframes portrait-cycle {
+  to { transform: translateX(calc(-100% * var(--portrait-count))); }
+}
 footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--accent); font-size: .85rem; }
 .detail { padding: 2rem 0; }
 .detail header { color: var(--hero-ink, var(--ink)); border-inline-start: .35rem solid var(--hero-edge, var(--accent)); }
