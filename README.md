@@ -6,26 +6,22 @@ A static index of software and home automation projects for [projects.powney.au]
 
 Use Node.js 22 LTS (22.12 or later). Run `npm ci`, then `npm run dev`. Use `npm run build` to check types and generate the site, or `npm run preview` to preview that build. Deploy the contents of `dist/` at the root of a static host.
 
-## Deploy to Azure Blob Storage
+## Deploy to Cloudflare Pages
 
 The [deployment workflow](.github/workflows/deploy.yml) builds each push to `main` and publishes only after the build passes. Configure production once before pushing:
 
-1. In an Azure Storage account, enable **Static website**. Set the index document to `index.html` and the error document to `404.html`. Dedicate the resulting `$web` container to this site: deployment removes blobs that are no longer present in the build.
-2. Create a Microsoft Entra app registration and grant its service principal **Storage Blob Data Contributor** on that container. The storage account must allow the GitHub runner to reach its blob endpoint.
-3. In the app registration, open **Certificates & secrets > Federated credentials > Add credential** and select **GitHub Actions deploying Azure resources**.
-   - Enter the GitHub repository owner and repository name. For **GitHub Organization ID**, use the numeric ID of the repository owner, even if it is a personal account. For **Repository ID**, use the numeric ID of the repository itself. To find both, open the [GitHub REST API response for this repository](https://api.github.com/repos/mpowney/projects-powney): `owner.id` is the organization ID and the top-level `id` is the repository ID. For a fork, use its own `https://api.github.com/repos/OWNER/REPO` endpoint.
-   - Select entity type **Environment**, enter `production` as the GitHub environment name, and give the credential a name such as `github-production`.
-   - Verify that the subject follows GitHub's [immutable subject format](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims): `repo:OWNER@OWNER-ID/REPO@REPO-ID:environment:production`. The audience should be `api://AzureADTokenExchange`. Select **Add**. No client secret or storage key is needed.
-4. In GitHub **Settings > Environments**, create `production`, restrict deployment branches to `main`, and add these **environment variables**:
+1. Create a [Direct Upload Pages project](https://developers.cloudflare.com/pages/get-started/direct-upload/#create-your-project) rather than connecting the Git repository. Run `npx wrangler login` and `npx wrangler pages project create`; choose a project name (such as `projects-powney`) and set the production branch to `main`.
+2. Create a [Cloudflare API token](https://developers.cloudflare.com/pages/how-to/use-direct-upload-with-continuous-integration/#generate-an-api-token) with **Account > Cloudflare Pages > Edit**, scoped to the account that owns the project.
+3. In GitHub **Settings > Environments**, create or reuse `production`, restrict deployment branches to `main`, and add:
 
-   | Variable | Value |
-   | --- | --- |
-   | `AZURE_CLIENT_ID` | App registration's application (client) ID |
-   | `AZURE_TENANT_ID` | Directory (tenant) ID |
-   | `AZURE_SUBSCRIPTION_ID` | Subscription containing the storage account |
-   | `AZURE_STORAGE_ACCOUNT` | Storage account name, not its URL |
+   | Name | Type | Value |
+   | --- | --- | --- |
+   | `CLOUDFLARE_ACCOUNT_ID` | Environment variable | Cloudflare account ID, not the zone ID |
+   | `CLOUDFLARE_PAGES_PROJECT` | Environment variable | Pages project name, not its URL |
+   | `CLOUDFLARE_API_TOKEN` | Environment secret | Cloudflare API token |
 
-5. Push to `main` and check **Actions > Deploy static site to Azure Storage**. After success, open the **Primary endpoint** under Azure's **Static website** settings and follow a project link. The website endpoint serves index documents; the blob endpoint is for uploads. Custom-domain routing and HTTPS for `projects.powney.au` are configured separately.
+4. Push to `main` and check **Actions > Deploy static site to Cloudflare Pages**. On the production `*.pages.dev` URL, verify the homepage, a project link, and that a nonexistent URL returns the custom 404 page with HTTP status `404`.
+5. In the Pages project, add [`projects.powney.au` as a custom domain](https://developers.cloudflare.com/pages/configuration/custom-domains/). Follow the setup prompts to replace the old DNS record with the Pages target. If DNS is hosted elsewhere, update the CNAME there after adding the domain in Pages. Verify the site over HTTPS before retiring the Azure deployment and removing the old GitHub variables.
 
 ## Publish a project or update
 
