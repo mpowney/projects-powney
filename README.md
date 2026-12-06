@@ -25,7 +25,8 @@ The [deployment workflow](.github/workflows/deploy.yml) builds each push to `mai
 
 ## Publish a project or update
 
-- Copy a Markdown file in [projects](src/content/projects/). Its filename is the page slug. Provide the title, category, display order, what, why, and at least one technology in `tags`. Use standard spellings such as `TypeScript`, `.NET`, and `PostgreSQL`; tags appear at the bottom of both the home-page card and the project page hero. The cover, gallery, risk and introductory body are optional.
+- Copy a Markdown file in [projects](src/content/projects/). Its filename is the page slug. Provide the title, category, display order, `what`, and at least one technology in `tags`. Add a one-sentence `whyShort` for the homepage card and a fuller `whyLong` paragraph for the project detail page. Use standard spellings such as `TypeScript`, `.NET`, and `PostgreSQL`; tags appear at the bottom of both the homepage card and the project page hero. The cover, gallery, risk and introductory body are optional.
+- `whyLong` supports Markdown links, emphasis, paragraphs and lists. Use a YAML literal block (`whyLong: |-`) to preserve line breaks for paragraphs and lists. Raw HTML is not rendered, and `whyShort` stays plain text.
 - Keep display order newest first. Card numbers count down from the total, so the oldest project is always `01`.
 - Put card illustrations and screenshots in [public/images](public/images/) and give each descriptive alt text. `cover` appears below the homepage card title; use a 360:128 illustration based on the project's own visual style. Add real screenshots to `gallery` to replace the project page's screenshot placeholder.
 - Screenshots stack vertically to the right of the timeline on desktop (992px and up). On narrower screens they follow the timeline at the bottom of the page.

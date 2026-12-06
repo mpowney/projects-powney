@@ -49,6 +49,9 @@ dd { margin: 0; }
 .project-tags { display: flex; flex-wrap: wrap; gap: .35rem; list-style: none; margin: 0; padding: 0; }
 .project-tags li { padding: .15rem .55rem; border: 1px solid var(--line); border-radius: 1rem; background: #f2f2f9; color: var(--ink); font-size: .8rem; font-weight: 650; overflow-wrap: anywhere; }
 .project > .project-tags { padding: 0 1rem 1rem; }
+.project-why { margin-top: .5rem; }
+.project-why > div > :last-child { margin-bottom: 0; }
+.project-why a { text-decoration: underline; }
 .detail header > .project-tags { margin-top: 1rem; }
 .about { display: flex; align-items: center; gap: 2rem; border-top: 1px solid var(--line); margin-top: 3rem; padding-block: 3rem; }
 .portrait { flex: none; width: 112px; }
