@@ -73,6 +73,7 @@ dd { margin: 0; }
 footer { border-top: 1px solid var(--line); padding: 1.5rem 0; color: var(--accent); font-size: .85rem; }
 .detail { padding: 2rem 0; }
 .detail header { color: var(--hero-ink, var(--ink)); border-inline-start: .35rem solid var(--hero-edge, var(--accent)); }
+[data-project="wine-dinners"] { --wash: #faf6ef; --hero-ink: #5e3545; --accent: #824f60; --hero-edge: #b6874a; }
 [data-project="p2p-vector"] { --wash: #212529; --hero-ink: #edf4ff; --accent: #6ea8fe; }
 [data-project="community-sessions"] { --wash: #f0dfc9; --hero-ink: #28372f; --accent: #376b50; --hero-edge: #c97760; }
 [data-project="home-photos"] { --wash: #e4ecdf; --hero-ink: #244c40; --accent: #316858; --hero-edge: #769a7e; }
